@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Explore Daerah Istimewa Yogyakarta</title>
+  <meta name="description" content="Explore D.I. Yogyakarta — panduan wisata, sejarah, tradisi keraton, dan kuliner khas Jogja." />
+  <meta name="author" content="Explore D.I. Yogyakarta" />
+  <meta name="theme-color" content="#5D1612" /> 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Explore Daerah Istimewa Yogyakarta",
+    "url": "https://example.com/",
+    "description": "Panduan singkat pariwisata, sejarah, keagamaan, dan kuliner D.I. Yogyakarta."
+  }
+  </script>
+
+  <style>
+    /* ---------- Variables ---------- */
+    :root{
+      --primary:#5D1612; /* Merah Bata Tua Keraton */
+      --accent:#F2C94C;  /* Emas Keraton */
+      --bg:#F9F5EB;      /* Putih Krem */
+      --muted:#D5DDE5;    
+      --brick:#A52A2A;    
+      --text:#102030;
+      --max-width:1100px;
+      --radius:12px;
+      --gap:18px;
+    }
+
+    /* ---------- Reset & basics ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);background:linear-gradient(180deg,var(--bg),#fff);-webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    header{background:linear-gradient(90deg,var(--primary),#7b2521);color:white;position:sticky;top:0;z-index:40}
+    .container{max-width:var(--max-width);margin:0 auto;padding:18px}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--primary);font-weight:700}
+    nav ul{display:flex;gap:12px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:10px 12px;border-radius:8px;transition:background .18s}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    /* ---------- Hero (KEMBALI KE 2 KOLOM) ---------- */
+    .hero{display:grid;grid-template-columns:1fr 1fr; /* KEMBALI 2 KOLOM */
+      gap:24px;padding:48px 0;align-items:start} /* Diubah ke start agar kolom kiri tidak melebar */
+    .hero h1{font-family:'Playfair Display', serif;font-size:2.2rem;margin:0 0 6px}
+    .hero p{margin:0 0 18px;line-height:1.6}
+    .cta{display:inline-block;background:var(--accent);color:var(--primary);padding:10px 16px;border-radius:10px;font-weight:600}
+    
+    /* Kartu di kolom kanan Hero (hanya 2 kartu) */
+    .hero-cards{display:grid;grid-template-columns:1fr;gap:16px} 
+    /* Agar 2 kartu hero tersusun vertikal di kolom kanan */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+
+    /* ---------- Section cards (General style for all image cards) ---------- */
+    .card{background:white;border-radius:var(--radius);box-shadow:0 6px 20px rgba(16,32,48,0.06);overflow:hidden}
+    .card img{
+      width:100%;
+      height:160px; /* Tinggi semua gambar kartu 160px */
+      object-fit:cover;
+      display:block;
+      border-radius:10px 10px 0 0; 
+    }
+    .card-body{padding:12px}
+    .card-body h3{margin:0 0 8px;font-size:1.02rem}
+    .card-body p{margin:0;color:#435066;font-size:.95rem}
+
+    /* ---------- Content sections ---------- */
+    section{padding:42px 0;border-bottom:1px solid rgba(16,32,48,0.04)}
+    section h2{font-size:1.4rem;margin:0 0 10px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .meta{font-size:.9rem;color:#51606E}
+    
+    /* Info Singkat dipindahkan ke kolom kiri Hero */
+    .info-singkat-block{
+      background:white;
+      padding:16px;
+      border-radius:var(--radius);
+      box-shadow:0 4px 15px rgba(16,32,48,0.05);
+      margin-top: 24px;
+      margin-bottom: 24px;
+      max-width: 250px; /* Dibatasi lebarnya agar tidak terlalu lebar di kolom kiri */
+    }
+    /* Style untuk daftar di Info Singkat */
+    .info-singkat-block dl {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 10px;
+        font-size: 0.9rem;
+    }
+    .info-singkat-block dt {
+        font-weight: 600;
+        color: var(--primary);
+    }
+    .info-singkat-block dd {
+        margin-left: 0;
+    }
+
+    /* ---------- Footer ---------- */
+    footer{padding:22px 0;text-align:center;color:#495867}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;} /* Hero kembali 1 kolom di layar kecil */
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .info-singkat-block{max-width: 100%;} /* Info singkat full width */
+    }
+    @media (max-width:620px){
+      nav ul{display:none}
+      .cards{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .logo{width:46px;height:46px}
+      .hero h1{font-size:1.6rem}
+    }
+
+    /* small helpers */
+    .muted{color:#5b6b7a}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--muted);font-size:.86rem}
+    .section-intro{max-width:820px}
+    .small{font-size:.92rem}
+
+    /* accessibility focus */
+    a:focus{outline:3px solid #ffd85c;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">YGY</div>
+        <div>
+          <div style="font-weight:700">Explore D.I. Yogyakarta</div>
+          <div style="font-size:.86rem;color:rgba(255,255,255,0.86)">Wisata • Sejarah • Keraton • Kuliner</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#pariwisata">Pariwisata</a></li>
+          <li><a href="#sejarah">Sejarah</a></li>
+          <li><a href="#keagamaan">Tradisi</a></li>
+          <li><a href="#kuliner">Kuliner</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" role="main">
+    <div class="container hero">
+      
+      <div>
+        <h1>Selamat Datang di <br/><strong>Explore Yogyakarta</strong></h1>
+        <p class="section-intro">Jelajahi keindahan budaya Jawa, warisan Kesultanan, dan kuliner manis yang membuat Daerah Istimewa Yogyakarta tak terlupakan. Panduan singkat ini disusun untuk membantu Anda merencanakan kunjungan Anda.</p>
+        <p><a class="cta" href="#pariwisata">Telusuri Destinasi</a></p>
+
+        <div class="info-singkat-block">
+            <h3 style="margin:0 0 6px">Info Singkat</h3>
+            <p class="small muted">Yogyakarta — pusat kebudayaan Jawa yang kental dengan sejarah Kesultanan dan tradisi yang masih dijaga.</p>
+            <dl>
+              <dt>Iklim</dt>
+              <dd>Tropis monsun</dd>
+              <dt>Bahasa</dt>
+              <dd>Indonesia, Jawa (Jogja)</dd>
+            </dl>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+          <article class="card">
+            <img src="https://i.imgur.com/eq7Kiyd.jpeg" alt="Gerbang Keraton Yogyakarta Hadiningrat">
+            <div class="card-body">
+              <h3>Keraton Yogyakarta</h3>
+              <p class="small">Istana resmi Sultan dan pusat kebudayaan Jawa yang masih aktif.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/pR2PJci.jpeg" alt="Seporsi Gudeg dengan nasi dan krecek">
+            <div class="card-body">
+              <h3>Gudeg</h3>
+              <p class="small">Kuliner khas Jogja berbahan nangka muda yang dimasak manis dan legit.</p>
+            </div>
+          </article>
+      </div>
+    </div>
+
+    <section id="pariwisata" aria-labelledby="pariwisata-heading">
+      <div class="container">
+        <h2 id="pariwisata-heading">Pariwisata Utama Yogyakarta</h2>
+        <p class="muted">Destinasi yang wajib dikunjungi di Daerah Istimewa Yogyakarta.</p>
+
+        <div class="grid-3" style="margin-top:18px">
+          
+          <article class="card">
+            <img src="https://i.imgur.com/d5iM1SE.jpeg" alt="Suasana siang hari di Jalan Malioboro yang ramai">
+            <div class="card-body">
+              <h3 style="margin:0 0 6px">Jalan Malioboro</h3>
+              <p class="small">Pusat perbelanjaan legendaris yang menawarkan batik, kerajinan, dan kuliner kaki lima. Selalu ramai dan hidup.</p>
+              <p class="meta" style="margin-top: 8px;">Lokasi: Kota Yogyakarta • Jam: 24 jam • Harga: Gratis</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/XerSuSG.jpeg" alt="Candi Borobudur dengan stupa dan latar pegunungan">
+            <div class="card-body">
+              <h3 style="margin:0 0 6px">Candi Borobudur</h3>
+              <p class="small">Mahakarya arsitektur Buddha terbesar di dunia, sering dikunjungi saat fajar untuk menikmati pemandangan spektakuler.</p>
+              <p class="meta" style="margin-top: 8px;">Lokasi: Magelang (Dekat Jogja) • Jam: 06.00–17.00 WIB • Harga: Variatif</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/1keqxpg.jpeg" alt="Ombak besar di Pantai Parangtritis dengan kereta kuda">
+            <div class="card-body">
+              <h3 style="margin:0 0 6px">Pantai Parangtritis</h3>
+              <p class="small">Pantai ikonik yang terkenal dengan ombak besar, bukit pasir, dan legenda Nyi Roro Kidul. Populer untuk menikmati *sunset*.</p>
+              <p class="meta" style="margin-top: 8px;">Aktivitas: Jeep/ATV • Harga: Mulai Rp 10.000</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="sejarah" aria-labelledby="sejarah-heading">
+      <div class="container">
+        <h2 id="sejarah-heading">Sejarah Daerah Istimewa Yogyakarta</h2>
+        <p class="muted">Ringkasan sejarah berdirinya Kesultanan dan status keistimewaan Yogyakarta.</p>
+
+        <article style="margin-top:18px">
+          <h3>Berdirinya Kesultanan</h3>
+          <p>Yogyakarta didirikan sebagai Kesultanan pada tahun 1755 oleh Pangeran Mangkubumi, yang kemudian diangkat menjadi Sri Sultan Hamengkubuwono I. Pendirian ini merupakan hasil dari Perjanjian Giyanti (1755) yang memecah Kerajaan Mataram Islam menjadi dua, yaitu Kasunanan Surakarta dan Kasultanan Yogyakarta.</p>
+         <p>Sejak awal, pembangunan Kota Yogyakarta dirancang berdasarkan filosofi Jawa kuno yang dikenal sebagai Sumbu Filosofis. Sumbu ini membentang dari utara ke selatan, secara harmonis menghubungkan tiga elemen penting: Gunung Merapi, Keraton Yogyakarta sebagai pusat pemerintahan dan budaya, serta Laut Selatan (Samudra Hindia), yang melambangkan keseimbangan kosmik dan spiritual Jawa.</p>
+        </article>
+
+        <article style="margin-top:12px">
+          <h3>Peran Kemerdekaan</h3>
+          <p>Yogyakarta memainkan peran yang sangat krusial dan heroik dalam perjuangan kemerdekaan Indonesia. Pada tahun 1946 hingga 1949, saat Jakarta diduduki oleh Belanda, Sultan Hamengkubuwono IX dan Sri Paduka Paku Alam VIII memutuskan menjadikan Yogyakarta sebagai Ibu Kota Republik Indonesia sementara. Keputusan ini menunjukkan loyalitas tak terbatas dari Kesultanan dan Pakualaman terhadap Negara Kesatuan Republik Indonesia (NKRI).</p>
+          <p>Sebagai balasan atas jasa besar ini, dan melalui amanat dari Sultan Hamengkubuwono IX, status Yogyakarta diakui sebagai Daerah Istimewa (DIY). Status ini ditetapkan dalam Undang-Undang Keistimewaan, yang secara unik memberikan wewenang kepada Sultan dan Adipati untuk menjabat sebagai Gubernur dan Wakil Gubernur DIY, sebuah pengakuan khusus yang tidak dimiliki oleh provinsi lain di Indonesia.</p>
+        </article>
+
+        <article style="margin-top:12px">
+          <h3>Garis Keturunan</h3>
+          <p>Sistem pemerintahan di DIY dijalankan secara dwitunggal oleh dua institusi keraton: Keraton Yogyakarta Hadiningrat yang dipimpin oleh Sultan bergelar Hamengkubuwono, dan Puro Pakualaman yang dipimpin oleh Adipati bergelar Paku Alam. Kedua pemimpin ini, berdasarkan Undang-Undang Keistimewaan, secara otomatis menjabat sebagai Gubernur dan Wakil Gubernur Daerah Istimewa Yogyakarta.</p>
+          <p>Sistem monarki konstitusional lokal ini memastikan bahwa tradisi budaya Jawa dan pemerintahan berjalan selaras, menjaga warisan Kesultanan sambil menjalankan fungsi pemerintahan modern. Sultan memiliki peran penting dalam menjaga harmoni budaya, sosial, dan politik di seluruh wilayah Daerah Istimewa Yogyakarta.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="keagamaan" aria-labelledby="keagamaan-heading">
+      <div class="container">
+        <h2 id="keagamaan-heading">Tradisi & Cagar Budaya</h2>
+        <p class="muted">Situs sejarah dan tradisi keraton yang dipertahankan.</p>
+
+        <div class="grid-3" style="margin-top:18px">
+          
+          <article class="card">
+            <img src="https://i.imgur.com/N4XKvhi.jpeg" alt="Gerbang air Taman Sari, kompleks istana air Jogja" title="Taman Sari">
+            <div class="card-body">
+              <h3>Taman Sari</h3>
+              <p class="small">Situs bekas kebun istana (water castle) yang dulunya digunakan sebagai tempat rekreasi dan meditasi bagi Sultan dan keluarga.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/Nu8GDZk.jpeg" alt="Gereja Hati Kudus Yesus Ganjuran dengan arsitektur Jawa" title="Gereja Ganjuran">
+            <div class="card-body">
+              <h3>Masjid Gedhe Kauman</h3>
+              <p class="small">Masjid raya Kesultanan Yogyakarta, memiliki arsitektur Jawa berupa atap tumpang tiga dan terletak di sebelah barat alun-alun utara..</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/lFpZsJg.jpeg" alt="Alun-alun Kidul dengan pohon beringin kembar dan keramaian malam" title="Alun-alun Kidul">
+            <div class="card-body">
+              <h3>Alun-alun Kidul</h3>
+              <p class="small">Area publik populer untuk bersantai, mencoba mitos beringin kembar, dan menikmati kuliner malam.</p>
+            </div>
+          </article>
+        </div>
+
+        <article style="margin-top:24px">
+          <h3>Tradisi Unggulan</h3>
+          <p class="small">Upacara Grebeg dan Sekaten adalah tradisi besar keraton yang menjadi manifestasi nyata dari perpaduan budaya Islam dan Jawa yang telah berlangsung berabad-abad di Yogyakarta.
+          <p>Grebeg: Upacara Grebeg dilaksanakan tiga kali dalam setahun (Grebeg Syawal, Grebeg Besar, dan Grebeg Maulud). Puncak acara ini adalah arak-arakan Gunungan—susunan hasil bumi yang menyerupai gunung—dari Keraton menuju Masjid Gedhe Kauman. Gunungan ini diperebutkan oleh masyarakat sebagai wujud syukur dan dianggap membawa berkah, menunjukkan hubungan erat antara Sultan, rakyat, dan alam.</p>
+          <p>Sekaten: Tradisi ini diselenggarakan untuk memperingati Maulid Nabi Muhammad SAW. Daya tarik utamanya adalah dibunyikannya Gamelan Pusaka Kyai Gunturmadu dan Kyai Nagawilaga selama tujuh hari berturut-turut di halaman Masjid Gedhe Kauman. Sekaten tidak hanya menjadi sarana dakwah, tetapi juga menciptakan suasana pasar malam tradisional yang ramai, menyajikan hiburan dan kuliner khas, dan menarik ribuan pengunjung dari berbagai daerah.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="kuliner" aria-labelledby="kuliner-heading">
+      <div class="container">
+        <h2 id="kuliner-heading">Kuliner Khas Yogyakarta</h2>
+        <p class="muted">Hidangan manis dan gurih yang menjadi ciri khas wisata kuliner Jogja.</p>
+
+        <div class="grid-3" style="margin-top:18px">
+          <article class="card">
+            <img src="https://i.imgur.com/w5pECjh.jpeg" alt="Gudeg, lauk pauk, dan krecek di dalam kendil tanah liat">
+            <div class="card-body">
+              <h3>Gudeg</h3>
+              <p class="small">Nangka muda yang dimasak berjam-jam dengan santan dan gula aren hingga menghasilkan rasa manis otentik.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/2lB3bIQ.jpeg" alt="Kumpulan bakpia Pathok, kue bulat isi kacang hijau">
+            <div class="card-body">
+              <h3>Bakpia Pathok</h3>
+              <p class="small">Kue kering berbentuk bulat dengan isian kacang hijau manis, menjadi oleh-oleh wajib dari Jogja.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://i.imgur.com/yl3Ls21.jpeg" alt="Sate klatak yang ditusuk dengan jeruji sepeda dan dibakar">
+            <div class="card-body">
+              <h3>Sate Klatak</h3>
+              <p class="small">Sate kambing muda khas Jogja yang ditusuk menggunakan jeruji sepeda dan disajikan dengan kuah gulai/kecap.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0">© <strong>Explore D.I. Yogyakarta</strong> • Dibuat untuk tugas mata kuliah desain web · Ganti konten dan gambar sesuai kebutuhan.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Small enhancement: smooth scroll for anchor links
+    (function(){
+      const links = document.querySelectorAll('a[href^="#"]');
+      for(const link of links){
+        link.addEventListener('click', function(e){
+          const target = document.querySelector(this.getAttribute('href'));
+          if(target){
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth',block:'start'});
+            history.replaceState(null,'',this.getAttribute('href'));
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
